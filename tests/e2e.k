@@ -22,5 +22,10 @@ fn main() {
     // 03: isolated replay on empty robots.txt defaults allow
     let r5 = web_robots::rules_for("", "Bot", "/anything");
     assert(r5.ok && r5.allowed && r5.matched_len == 0);
+    // diagnostic coverage
+    assert(web_robots::robots_diagnostic(0) == "ok");
+    assert(web_robots::robots_diagnostic(1) == "invalid_agent_or_path");
+    assert(web_robots::robots_diagnostic(99) == "unknown_robots_error");
+    assert(web_robots::robots_diagnostic(-1) == "unknown_robots_error");
     print("E2E OK");
 }
