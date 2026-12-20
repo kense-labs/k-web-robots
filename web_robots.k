@@ -1,6 +1,6 @@
 namespace web_robots;
 import std;
-import .internal.core;
+import .internal.web_robots_core;
 
 struct RobotsDecision {
     ok:               bool = false,
@@ -24,24 +24,24 @@ fn eval_group(rules: const u8[:], want_agent: const u8[:], path: const u8[:], be
     var start: i64 = 0;
     for i in 0..rules.len + 1 {
         if i == rules.len || rules[i] == 10 {
-            let line = core::trim(rules[start..i]);
+            let line = web_robots_core::trim(rules[start..i]);
             if line.len > 0 && line[0] != 35 {
                 var col: i64 = -1;
                 for j in line.len { if line[j] == 58 { col = j; break; } }
                 if col > 0 {
-                    let k = core::trim(line[..col]);
-                    let v = core::trim(line[col + 1..]);
-                    if core::lower_eq(k, "user-agent") {
-                        in_group = core::lower_eq(v, want_agent);
+                    let k = web_robots_core::trim(line[..col]);
+                    let v = web_robots_core::trim(line[col + 1..]);
+                    if web_robots_core::lower_eq(k, "user-agent") {
+                        in_group = web_robots_core::lower_eq(v, want_agent);
                         if in_group { found_group = true; }
-                    } else if in_group && v.len > 0 && core::starts_with(path, v) {
+                    } else if in_group && v.len > 0 && web_robots_core::starts_with(path, v) {
                         let rule_len = v.len;
-                        if core::lower_eq(k, "allow") {
+                        if web_robots_core::lower_eq(k, "allow") {
                             if rule_len >= best_len {
                                 best_len = rule_len;
                                 allowed = true;
                             }
-                        } else if core::lower_eq(k, "disallow") {
+                        } else if web_robots_core::lower_eq(k, "disallow") {
                             if rule_len > best_len {
                                 best_len = rule_len;
                                 allowed = false;
