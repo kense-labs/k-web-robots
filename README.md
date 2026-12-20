@@ -1,6 +1,6 @@
 # k-web-robots
 
-K0458 · 爬取规则生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0458 · 爬取规则生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9309 robots.txt 规则匹配：按 User-Agent 专有组优先、最长路径前缀优先及同长 Allow 优先于 Disallow。
 
@@ -11,7 +11,7 @@ RFC 9309 robots.txt 规则匹配：按 User-Agent 专有组优先、最长路径
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_robots;`：
 
 ```sh
-k add kense-labs/k-web-robots --version "^0.1.0"
+k add kense-labs/k-web-robots --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `bc473441047d465303e9e44b7418dada13b8c5ac`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e6824e94832ff1a98fd8d8c5176e64998fa36515`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 9309 robots.txt 规则匹配：按 User-Agent 专有组优先、最长路径前缀优先及同长 Allow 优先于 Disallow。
 - [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 8 个，为假的有 7 个。
 - 输入边界为精确 Agent 与通配 * 组、Allow/Disallow 最长前缀胜出、同长冲突与非法路径组合。
