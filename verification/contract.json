@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 9309 robots.txt 规则匹配：按 User-Agent 专有组优先、最长路径前缀优先及同长 Allow 优先于 Disallow。",
+  "domain": "精确 Agent 与通配 * 组、Allow/Disallow 最长前缀胜出、同长冲突与非法路径组合。",
+  "mutant": [
+    "rule_len >= best_len",
+    "rule_len > best_len"
+  ]
+}
