@@ -24,7 +24,7 @@ fn eval_group(rules: const u8[:], want_agent: const u8[:], path: const u8[:], be
     var start: i64 = 0;
     for i in 0..rules.len + 1 {
         if i == rules.len || rules[i] == 10 {
-            let line = web_robots_core::trim(rules[start..i]);
+            let line = web_robots_core::trim(web_robots_core::_k_sub(rules[..], start, i));
             if line.len > 0 && line[0] != 35 {
                 var col: i64 = -1;
                 for j in line.len { if line[j] == 58 { col = j; break; } }
